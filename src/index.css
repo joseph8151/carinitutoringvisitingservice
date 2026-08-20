@@ -3,23 +3,27 @@
 @theme {
   --color-brand-yellow: #FFD84D;
   --color-brand-yellow-dark: #F0C22E;
-  --color-brand-sky: #84D7F5;
+  --color-brand-sky: #8ED8F8;
   --color-brand-sky-dark: #4FB9DE;
-  --color-brand-cream: #FFF9E8;
+  --color-brand-sky-light: #DDF4FF;
+  --color-brand-cream: #FFF9E9;
   --color-brand-white: #FFFFFF;
   --color-brand-dark: #263238;
   --color-brand-sub: #65727A;
   --color-brand-pastel-yellow: #FFF3C4;
-  --color-brand-pastel-blue: #E3F6FD;
+  --color-brand-pastel-blue: #DDF4FF;
   --color-brand-coral: #FF9F87;
   --color-brand-mint: #8DE3C4;
+  --color-brand-pink: #FFC9D4;
+  --color-brand-orange: #FFB25B;
 
-  --font-sans: "Pretendard", "Poppins", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard", "SUIT", "Poppins", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-display: "Poppins", "Gowun Dodum", "Pretendard", sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 9s ease-in-out infinite;
   --animate-wiggle: wiggle 4s ease-in-out infinite;
+  --animate-bounce-soft: bounce-soft 2.4s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -30,6 +34,11 @@
 @keyframes wiggle {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 html {
@@ -77,4 +86,28 @@ body {
 .section-title-underline.center::after {
   margin-left: auto;
   margin-right: auto;
+}
+
+.blob {
+  border-radius: 62% 38% 55% 45% / 48% 42% 58% 52%;
+}
+
+.blob-alt {
+  border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
+}
+
+.speech-bubble {
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 32px;
+  bottom: -14px;
+  width: 26px;
+  height: 26px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-bottom-left-radius: 6px;
 }

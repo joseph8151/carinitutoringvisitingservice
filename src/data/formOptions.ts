@@ -46,4 +46,6 @@ export const lessonModeOptions: string[] = ['방문수업', '온라인 수업도
 
 export const lessonFrequencyOptions: string[] = ['주 1회', '주 2회', '주 3회 이상', '상담 후 결정']
 
+export const preferredDayOptions: string[] = ['월', '화', '수', '목', '금', '토', '일', '협의 가능']
+
 export const preferredTimeOptions: string[] = ['평일 오전', '평일 오후', '평일 저녁', '주말 오전', '주말 오후', '협의 가능']

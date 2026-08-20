@@ -4,7 +4,7 @@ export interface NavLink {
 }
 
 export const mainNavLinks: NavLink[] = [
-  { label: 'About', href: '#why-karini' },
+  { label: 'About', href: '#which-class' },
   { label: 'Programs', href: '#programs' },
   { label: 'Ages', href: '#ages' },
   { label: 'International School', href: '#international-school' },
@@ -19,11 +19,11 @@ export interface QuickMenuLink extends NavLink {
 }
 
 export const quickMenuLinks: QuickMenuLink[] = [
-  { label: 'English', href: '#p-toddler-english', icon: 'blocks' },
+  { label: 'English', href: '#p-english', icon: 'blocks' },
   { label: 'Korean', href: '#p-korean', icon: 'hangul' },
-  { label: 'Art', href: '#am-art', icon: 'palette' },
-  { label: 'Music', href: '#am-music', icon: 'music' },
-  { label: 'Sports', href: '#am-sports', icon: 'ball' },
+  { label: 'Art', href: '#p-art', icon: 'palette' },
+  { label: 'Music', href: '#p-music', icon: 'music' },
+  { label: 'PE', href: '#p-pe', icon: 'ball' },
   { label: 'Level Test', href: '#level-test', icon: 'checklist' },
   { label: 'International School', href: '#international-school', icon: 'globe' },
 ]

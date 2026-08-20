@@ -4,9 +4,11 @@ import {
   classInterestOptions,
   lessonFrequencyOptions,
   lessonModeOptions,
+  preferredDayOptions,
   preferredTimeOptions,
 } from '../data/formOptions'
 import { getSubRegionsForSido, sidoList, sidoWithSubRegions } from '../data/regions'
+import Icon from './icons/Icon'
 import Reveal from './Reveal'
 
 const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mwleaakp'
@@ -27,6 +29,7 @@ function ConsultationForm() {
   const [detailArea, setDetailArea] = useState('')
   const [lessonMode, setLessonMode] = useState('')
   const [lessonFrequency, setLessonFrequency] = useState('')
+  const [preferredDays, setPreferredDays] = useState<string[]>([])
   const [preferredTimes, setPreferredTimes] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState<SubmitStatus>('idle')
@@ -50,6 +53,7 @@ function ConsultationForm() {
       detailArea,
       lessonMode,
       lessonFrequency,
+      preferredDays,
       preferredTimes,
       message,
     }
@@ -293,6 +297,35 @@ function ConsultationForm() {
 
       <fieldset className="mt-7">
         <legend className="text-sm font-bold text-brand-dark">
+          희망 요일 <span className="font-normal text-brand-sub">(복수 선택 가능)</span>
+        </legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {preferredDayOptions.map((option) => {
+            const checked = preferredDays.includes(option)
+            return (
+              <label
+                key={option}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
+                  checked
+                    ? 'border-brand-sky bg-brand-sky-light text-brand-dark'
+                    : 'border-brand-dark/10 text-brand-dark/70 hover:border-brand-dark/20'
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-brand-sky-dark"
+                  checked={checked}
+                  onChange={() => setPreferredDays((prev) => toggleValue(prev, option))}
+                />
+                {option}
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-7">
+        <legend className="text-sm font-bold text-brand-dark">
           희망 시간 <span className="font-normal text-brand-sub">(복수 선택 가능)</span>
         </legend>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -354,14 +387,23 @@ function ConsultationForm() {
 
 export default function ContactForm() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-brand-cream px-5 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="contact" className="scroll-mt-20 relative overflow-hidden bg-brand-sky px-5 py-16 md:py-24">
+      <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
+        <Icon name="cloud" className="absolute left-[6%] top-8 h-16 w-16 animate-float-slow" />
+        <Icon name="cloud" className="absolute right-[8%] top-16 h-20 w-20 animate-float" />
+        <Icon name="star" className="absolute left-[14%] bottom-10 h-10 w-10 animate-wiggle" />
+        <Icon name="rainbow" className="absolute right-[10%] bottom-8 h-14 w-14 animate-float-slow" />
+      </div>
+
+      <div className="relative mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold text-brand-sky-dark">FREE CONSULTATION</p>
-          <h2 className="section-title-underline center mt-2 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">
-            우리 아이 맞춤수업 상담 신청
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-brand-dark shadow-sm">
+            FREE CONSULTATION
+          </span>
+          <h2 className="mt-4 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">
+            우리 아이에게 맞는 수업을 찾아드릴게요
           </h2>
-          <p className="mt-4 text-sm text-brand-sub sm:text-base">
+          <p className="mt-4 text-sm text-brand-dark/80 sm:text-base">
             처음부터 수업을 정하지 않아도 괜찮습니다. 아이의 나이와 현재 상태를 알려주시면 필요한 수업부터 함께 살펴봅니다.
           </p>
         </Reveal>

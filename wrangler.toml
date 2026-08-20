@@ -1,4 +1,4 @@
-name = "karini-tutoring"
+name = "carinitutoringvisitingservice"
 compatibility_date = "2025-01-01"
 
 # Pure static-asset Worker: no server-side script, just serves the Vite

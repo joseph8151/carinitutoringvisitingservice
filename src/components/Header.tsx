@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { mainNavLinks } from '../data/nav'
+import Icon from './icons/Icon'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -21,14 +22,12 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 shadow-sm backdrop-blur-sm' : 'bg-brand-cream/80 backdrop-blur-sm'
-      }`}
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-sm' : ''}`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8">
         <a href="#hero" className="flex items-center gap-2 font-display font-extrabold text-brand-dark">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-yellow text-base shadow-sm">
-            ✦
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-pastel-yellow shadow-sm">
+            <Icon name="sun" className="h-6 w-6" />
           </span>
           <span className="leading-tight">
             <span className="block text-lg tracking-tight">Karini Tutoring</span>
@@ -51,9 +50,9 @@ export default function Header() {
         <div className="hidden lg:block">
           <a
             href="#contact"
-            className="rounded-full bg-brand-dark px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
+            className="rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-dark shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
           >
-            상담 신청하기
+            무료 상담
           </a>
         </div>
 

@@ -8,7 +8,7 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="scroll-mt-20 bg-brand-cream">
-      <WaveDivider color="#FFF9E8" />
+      <WaveDivider color="#FFF9E9" />
       <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
         <Reveal className="text-center">
           <p className="text-sm font-bold text-brand-sky-dark">FAQ</p>

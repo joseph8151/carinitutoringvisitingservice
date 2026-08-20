@@ -19,6 +19,13 @@ export type IconKey =
   | 'chat'
   | 'chick'
   | 'flag'
+  | 'sun'
+  | 'backpack'
+  | 'bus'
+  | 'apple'
+  | 'rocket'
+  | 'teddy'
+  | 'puzzle'
 
 export interface ProgramCard {
   id: string
@@ -28,5 +35,5 @@ export interface ProgramCard {
   copy: string
   tags: string[]
   icon: IconKey
-  accent: 'yellow' | 'sky' | 'coral' | 'mint'
+  accent: 'yellow' | 'sky' | 'coral' | 'mint' | 'pink' | 'orange'
 }

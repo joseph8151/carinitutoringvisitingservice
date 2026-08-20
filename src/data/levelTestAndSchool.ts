@@ -1,31 +1,23 @@
-export const levelTestDomains: string[] = [
-  'Vocabulary',
-  'Reading',
-  'Phonics',
-  'Listening',
-  'Speaking',
-  'Writing',
-  'Interview',
-  'Story Retelling',
-  'Picture Description',
-  'Reading Comprehension',
-  '레벨테스트 유형별 연습',
-]
+export const levelTestDomains: string[] = ['Reading', 'Vocabulary', 'Grammar', 'Listening', 'Speaking', 'Writing']
 
-export const internationalSubjects: string[] = [
-  'English',
-  'Reading',
-  'Writing',
-  'Vocabulary',
-  'Grammar',
-  'Math',
-  'Science',
-  'Social Studies',
-  'Homework Support',
-  'School Assignment',
-  'Presentation',
-  'Essay Writing',
-  'International School Admission Preparation',
-]
+export const levelTestBadges: string[] = ['STAR Reading', 'MAP', '영어유치원 레벨테스트', '영어학원 레벨테스트']
 
-export const internationalExams: string[] = ['MAP', 'WIDA', 'TOEFL Junior', 'SSAT', 'ISEE', 'CAT4', '학교별 레벨테스트']
+export interface InternationalCategory {
+  title: string
+  items: string[]
+}
+
+export const internationalCategories: InternationalCategory[] = [
+  {
+    title: 'School Subjects',
+    items: ['English', 'Reading', 'Writing', 'Math', 'Science', 'Social Studies'],
+  },
+  {
+    title: 'Test Preparation',
+    items: ['MAP', 'WIDA', 'TOEFL Junior', 'SSAT', 'ISEE', 'CAT4'],
+  },
+  {
+    title: 'School Support',
+    items: ['Homework', 'Presentation', 'Essay', 'School Assignment'],
+  },
+]

@@ -1,20 +1,19 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
 import QuickMenu from './components/QuickMenu'
+import TrustBar from './components/TrustBar'
+import WhichClass from './components/WhichClass'
 import ProgramGrid from './components/ProgramGrid'
-import WhyKarini from './components/WhyKarini'
 import AgePrograms from './components/AgePrograms'
-import PlayEnglish from './components/PlayEnglish'
-import CombinationPrograms from './components/CombinationPrograms'
-import LevelTest from './components/LevelTest'
+import HomeTutoring from './components/HomeTutoring'
+import TutorSection from './components/TutorSection'
 import InternationalSchool from './components/InternationalSchool'
-import ArtMusicSports from './components/ArtMusicSports'
-import ServiceProcess from './components/ServiceProcess'
+import LevelTest from './components/LevelTest'
+import SceneIllustrations from './components/SceneIllustrations'
 import Nationwide from './components/Nationwide'
 import Reviews from './components/Reviews'
 import FAQ from './components/FAQ'
 import ContactForm from './components/ContactForm'
-import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 import MobileCTA from './components/MobileCTA'
 
@@ -25,20 +24,19 @@ function App() {
       <main>
         <Hero />
         <QuickMenu />
+        <TrustBar />
+        <WhichClass />
         <ProgramGrid />
-        <WhyKarini />
         <AgePrograms />
-        <PlayEnglish />
-        <CombinationPrograms />
-        <LevelTest />
+        <HomeTutoring />
+        <TutorSection />
         <InternationalSchool />
-        <ArtMusicSports />
-        <ServiceProcess />
+        <LevelTest />
+        <SceneIllustrations />
         <Nationwide />
         <Reviews />
         <FAQ />
         <ContactForm />
-        <FinalCTA />
       </main>
       <Footer />
       <MobileCTA />

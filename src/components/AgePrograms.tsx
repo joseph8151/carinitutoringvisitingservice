@@ -1,22 +1,38 @@
 import { ageProgramGroups, type AgeProgram } from '../data/ages'
 import Reveal from './Reveal'
 
-const styleMap: Record<AgeProgram['style'], { card: string; badge: string; radius: string }> = {
-  play: {
-    card: 'bg-brand-pastel-yellow border-transparent',
-    badge: 'bg-white text-brand-dark',
-    radius: 'rounded-[2.5rem]',
-  },
-  mixed: {
-    card: 'bg-brand-pastel-blue border-transparent',
-    badge: 'bg-white text-brand-dark',
-    radius: 'rounded-[2rem]',
-  },
-  study: {
-    card: 'bg-white border-brand-dark/10',
-    badge: 'bg-brand-dark text-white',
-    radius: 'rounded-2xl',
-  },
+const cardStyle: Record<AgeProgram['character'], { bg: string; face: string; size: number }> = {
+  toddler: { bg: 'bg-brand-pastel-yellow', face: '#FFE3C7', size: 34 },
+  preschool: { bg: 'bg-brand-sky-light', face: '#FFE9D6', size: 38 },
+  kinder: { bg: 'bg-[#E4F7EF]', face: '#FFE3C7', size: 42 },
+  elementary: { bg: 'bg-brand-pink/40', face: '#F0C9A0', size: 46 },
+}
+
+function AgeCharacter({ character }: { character: AgeProgram['character'] }) {
+  const s = cardStyle[character]
+  const r = s.size / 2
+  const cx = 40
+  const cy = 40
+  return (
+    <svg viewBox="0 0 80 80" className="h-16 w-16 sm:h-20 sm:w-20">
+      <circle cx={cx} cy={cy} r={r} fill={s.face} stroke="#263238" strokeWidth="2" />
+      <path
+        d={`M${cx - r} ${cy - r * 0.1} A ${r} ${r} 0 0 1 ${cx + r} ${cy - r * 0.1} A ${r * 1.15} ${r * 1.15} 0 0 0 ${cx - r} ${cy - r * 0.1} Z`}
+        fill="#4A3527"
+      />
+      <circle cx={cx - r * 0.32} cy={cy + r * 0.05} r="2" fill="#263238" />
+      <circle cx={cx + r * 0.32} cy={cy + r * 0.05} r="2" fill="#263238" />
+      <path
+        d={`M${cx - r * 0.28} ${cy + r * 0.4}q${r * 0.28} ${r * 0.22} ${r * 0.56} 0`}
+        stroke="#263238"
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx={cx - r * 0.55} cy={cy + r * 0.2} r="3" fill="#FF9F87" opacity="0.6" />
+      <circle cx={cx + r * 0.55} cy={cy + r * 0.2} r="3" fill="#FF9F87" opacity="0.6" />
+    </svg>
+  )
 }
 
 export default function AgePrograms() {
@@ -26,30 +42,30 @@ export default function AgePrograms() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold text-brand-sky-dark">AGE-BASED PROGRAMS</p>
           <h2 className="section-title-underline center mt-2 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">
-            연령별 프로그램
+            나이에 맞게 달라지는 Karini Class
           </h2>
-          <p className="mt-4 text-sm text-brand-sub sm:text-base">
-            놀이 중심 수업에서 본격적인 학습까지, 아이의 성장에 맞춰 자연스럽게 이어집니다.
-          </p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {ageProgramGroups.map((group, index) => {
-            const s = styleMap[group.style]
-            return (
-              <Reveal key={group.id} delayMs={index * 90}>
-                <div className={`h-full border-2 p-7 shadow-sm ${s.card} ${s.radius}`}>
-                  <span className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold ${s.badge}`}>
+        <div className="relative mt-14">
+          <div className="absolute left-0 right-0 top-10 hidden h-1 rounded-full bg-white lg:block" aria-hidden="true" />
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {ageProgramGroups.map((group, index) => (
+              <Reveal key={group.id} delayMs={index * 80}>
+                <div className="flex flex-col items-center text-center">
+                  <div
+                    className={`relative z-10 flex h-24 w-24 items-center justify-center rounded-full shadow-sm sm:h-28 sm:w-28 ${cardStyle[group.character].bg}`}
+                  >
+                    <AgeCharacter character={group.character} />
+                  </div>
+                  <span className="mt-4 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-brand-dark shadow-sm">
                     {group.range}
                   </span>
-                  <p className="mt-3 text-sm font-bold text-brand-dark/70">{group.koreanRange}</p>
-                  <h3 className="mt-1 font-display text-xl font-extrabold text-brand-dark">{group.title}</h3>
-                  <p className="mt-1 text-sm text-brand-sub">{group.subtitle}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  <h3 className="mt-2 font-display text-base font-bold text-brand-dark">{group.title}</h3>
+                  <ul className="mt-3 flex flex-wrap justify-center gap-1.5">
                     {group.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded-full bg-white/80 px-3 py-1.5 text-[12.5px] font-semibold text-brand-dark ring-1 ring-brand-dark/5"
+                        className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-dark/70 ring-1 ring-brand-dark/5"
                       >
                         {tag}
                       </li>
@@ -57,14 +73,8 @@ export default function AgePrograms() {
                   </ul>
                 </div>
               </Reveal>
-            )
-          })}
-        </div>
-
-        <div className="mt-10 flex items-center justify-center gap-3 text-xs font-bold text-brand-sub sm:text-sm">
-          <span>Play</span>
-          <span className="h-px w-16 bg-gradient-to-r from-brand-yellow via-brand-sky to-brand-dark/40" />
-          <span>Study</span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
