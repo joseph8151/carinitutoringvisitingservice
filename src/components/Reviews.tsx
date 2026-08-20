@@ -7,7 +7,7 @@ const bgs = ['bg-brand-pastel-yellow', 'bg-brand-sky-light', 'bg-[#FFE7E0]', 'bg
 
 export default function Reviews() {
   return (
-    <section className="bg-white px-5 py-16 md:py-24">
+    <section id="reviews" className="scroll-mt-20 bg-white px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold text-brand-sky-dark">PARENT REVIEWS</p>

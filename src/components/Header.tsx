@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { mainNavLinks } from '../data/nav'
 import Icon from './icons/Icon'
+import SearchPanel from './search/SearchPanel'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -20,8 +23,38 @@ export default function Header() {
     }
   }, [menuOpen])
 
+  useEffect(() => {
+    if (!searchOpen) return
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setSearchOpen(false)
+    }
+    function onPointerDown(e: PointerEvent) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setSearchOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [searchOpen])
+
+  function toggleSearch() {
+    setMenuOpen(false)
+    setSearchOpen((v) => !v)
+  }
+
+  function toggleMenu() {
+    setSearchOpen(false)
+    setMenuOpen((v) => !v)
+  }
+
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-sm' : ''}`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8">
@@ -47,33 +80,50 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <a
-            href="#contact"
-            className="rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-dark shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 text-brand-dark transition-colors hover:bg-brand-cream"
+            aria-label={searchOpen ? '검색 닫기' : '검색 열기'}
+            aria-expanded={searchOpen}
+            onClick={toggleSearch}
           >
-            무료 상담
-          </a>
-        </div>
+            <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M14 14l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 lg:hidden"
-          aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span className="relative block h-3.5 w-5">
-            <span
-              className={`absolute left-0 top-0 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? 'translate-y-[6px] rotate-45' : ''}`}
-            />
-            <span className={`absolute left-0 top-1.5 h-0.5 w-5 bg-brand-dark transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
-            <span
-              className={`absolute left-0 top-3 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
-            />
-          </span>
-        </button>
+          <div className="hidden lg:block">
+            <a
+              href="#contact"
+              className="rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-dark shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
+            >
+              무료 상담
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 lg:hidden"
+            aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={menuOpen}
+            onClick={toggleMenu}
+          >
+            <span className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? 'translate-y-[6px] rotate-45' : ''}`}
+              />
+              <span className={`absolute left-0 top-1.5 h-0.5 w-5 bg-brand-dark transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
+              <span
+                className={`absolute left-0 top-3 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
+
+      {searchOpen && <SearchPanel onClose={() => setSearchOpen(false)} />}
 
       {menuOpen && (
         <div className="border-t border-brand-dark/5 bg-white px-5 py-4 lg:hidden">

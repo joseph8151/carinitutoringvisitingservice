@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 
 export default function HomeTutoring() {
   return (
-    <section className="bg-brand-yellow px-5 py-16 md:py-24">
+    <section id="home-tutoring" className="scroll-mt-20 bg-brand-yellow px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold text-brand-dark/60">HOME TUTORING</p>

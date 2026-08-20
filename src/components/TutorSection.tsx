@@ -19,7 +19,7 @@ function TutorAvatar({ hair, skin, accent }: Pick<TutorProfile, 'hair' | 'skin' 
 
 export default function TutorSection() {
   return (
-    <section className="bg-white px-5 py-16 md:py-24">
+    <section id="tutors" className="scroll-mt-20 bg-white px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold text-brand-sky-dark">TUTORS</p>
