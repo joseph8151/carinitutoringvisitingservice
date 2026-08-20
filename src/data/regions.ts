@@ -1,0 +1,92 @@
+export const sidoList: string[] = [
+  '서울특별시',
+  '부산광역시',
+  '대구광역시',
+  '인천광역시',
+  '광주광역시',
+  '대전광역시',
+  '울산광역시',
+  '세종특별자치시',
+  '경기도',
+  '강원특별자치도',
+  '충청북도',
+  '충청남도',
+  '전북특별자치도',
+  '전라남도',
+  '경상북도',
+  '경상남도',
+  '제주특별자치도',
+]
+
+export const seoulDistricts: string[] = [
+  '강남구',
+  '강동구',
+  '강북구',
+  '강서구',
+  '관악구',
+  '광진구',
+  '구로구',
+  '금천구',
+  '노원구',
+  '도봉구',
+  '동대문구',
+  '동작구',
+  '마포구',
+  '서대문구',
+  '서초구',
+  '성동구',
+  '성북구',
+  '송파구',
+  '양천구',
+  '영등포구',
+  '용산구',
+  '은평구',
+  '종로구',
+  '중구',
+  '중랑구',
+]
+
+export const gyeonggiAreas: string[] = [
+  '수원',
+  '성남',
+  '분당',
+  '판교',
+  '용인',
+  '수지',
+  '고양',
+  '일산',
+  '과천',
+  '하남',
+  '미사',
+  '광명',
+  '안양',
+  '의왕',
+  '군포',
+  '부천',
+  '김포',
+  '파주',
+  '남양주',
+  '구리',
+  '의정부',
+  '양주',
+  '화성',
+  '동탄',
+  '평택',
+  '안산',
+  '시흥',
+  '광주',
+  '이천',
+  '여주',
+  '오산',
+  '포천',
+  '기타',
+]
+
+/** Sido values that have a curated sub-region dropdown; other sido use free-text input. */
+export const sidoWithSubRegions = new Set(['서울특별시', '경기도'])
+
+export function getSubRegionsForSido(sido: string): string[] | null {
+  if (sido === '서울특별시') return seoulDistricts
+  if (sido === '경기도') return gyeonggiAreas
+  return null
+}
