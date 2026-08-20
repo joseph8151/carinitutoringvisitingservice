@@ -2,8 +2,6 @@ import { internationalCategories } from '../data/levelTestAndSchool'
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
 
-const categoryIcons = ['blocks', 'puzzle', 'rocket', 'globe', 'checklist'] as const
-
 export default function InternationalSchool() {
   return (
     <section id="international-school" className="scroll-mt-20 bg-brand-sky-light px-5 py-16 md:py-24">
@@ -32,10 +30,10 @@ export default function InternationalSchool() {
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {internationalCategories.map((category, index) => (
+              {internationalCategories.map((category) => (
                 <div key={category.title} className="rounded-2xl bg-white p-4 shadow-sm">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-sky-light">
-                    <Icon name={categoryIcons[index]} className="h-5 w-5" />
+                    <Icon name={category.icon} className="h-5 w-5" />
                   </div>
                   <h3 className="mt-2.5 text-[13px] font-bold text-brand-dark">{category.title}</h3>
                   <ul className="mt-2 flex flex-wrap gap-1.5">

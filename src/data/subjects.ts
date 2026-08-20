@@ -9,7 +9,6 @@ export interface SubjectDeepDive {
   closing?: string
   icon: IconKey
   accent: 'yellow' | 'sky' | 'coral' | 'mint' | 'pink' | 'orange'
-  targetId: string
 }
 
 /** Deeper, essay-style copy for each subject — shown right after the quick-scan Programs grid. */
@@ -37,7 +36,6 @@ export const subjectDeepDives: SubjectDeepDive[] = [
     closing: 'Play English부터 Academic English까지. 아이의 첫 영어도, 국제학교를 준비하는 영어도 카리니에서 시작할 수 있습니다.',
     icon: 'blocks',
     accent: 'yellow',
-    targetId: 'p-english',
   },
   {
     id: 'korean',
@@ -60,7 +58,6 @@ export const subjectDeepDives: SubjectDeepDive[] = [
     ],
     icon: 'hangul',
     accent: 'pink',
-    targetId: 'p-korean',
   },
   {
     id: 'art',
@@ -72,7 +69,6 @@ export const subjectDeepDives: SubjectDeepDive[] = [
     closing: '오늘 아이가 만든 그림에는 아이만의 이야기가 있습니다.',
     icon: 'palette',
     accent: 'mint',
-    targetId: 'p-art',
   },
   {
     id: 'music',
@@ -83,7 +79,6 @@ export const subjectDeepDives: SubjectDeepDive[] = [
     examples: ['Singing', 'Rhythm Play', 'Movement', 'Musical Games', '악기 탐색', '기초 피아노', '음감 활동', '영어 동요', 'Story + Music'],
     icon: 'music',
     accent: 'sky',
-    targetId: 'p-music',
   },
   {
     id: 'pe',
@@ -95,6 +90,5 @@ export const subjectDeepDives: SubjectDeepDive[] = [
     closing: '에너지가 많은 것도 아이의 훌륭한 재능입니다. 카리니는 그 에너지를 좋은 방향으로 움직이게 합니다.',
     icon: 'ball',
     accent: 'orange',
-    targetId: 'p-pe',
   },
 ]

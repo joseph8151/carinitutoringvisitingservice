@@ -25,7 +25,7 @@ export default function Reviews() {
                 <Icon name="star" className="h-6 w-6" />
                 <p className="mt-2 text-[13.5px] leading-relaxed text-brand-dark">“{review.quote}”</p>
                 <p className="mt-4 text-xs font-bold text-brand-dark/60">
-                  — {review.authorLabel} · {review.region}
+                  — {review.authorLabel} · {review.detail}
                 </p>
               </div>
             </Reveal>

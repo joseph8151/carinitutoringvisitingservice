@@ -15,11 +15,11 @@ function scrollToTarget(targetId: string) {
 
 export default function SearchPanel({ onClose }: SearchPanelProps) {
   const [query, setQuery] = useState('')
-  const [recents, setRecents] = useState<string[]>([])
+  const [recents, setRecents] = useState<string[]>(() => getRecentSearches())
   const inputRef = useRef<HTMLInputElement>(null)
 
+  // Autofocus is a DOM action, not state — it has to run after mount.
   useEffect(() => {
-    setRecents(getRecentSearches())
     inputRef.current?.focus()
   }, [])
 
