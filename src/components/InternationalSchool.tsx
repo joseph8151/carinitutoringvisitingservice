@@ -2,7 +2,7 @@ import { internationalCategories } from '../data/levelTestAndSchool'
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
 
-const categoryIcons = ['globe', 'checklist', 'backpack'] as const
+const categoryIcons = ['blocks', 'puzzle', 'rocket', 'globe', 'checklist'] as const
 
 export default function InternationalSchool() {
   return (
@@ -23,14 +23,15 @@ export default function InternationalSchool() {
               PREMIUM · INTERNATIONAL SCHOOL
             </span>
             <h2 className="mt-4 font-display text-2xl font-extrabold leading-snug text-brand-dark sm:text-3xl">
-              국제학교 공부도 Karini와 함께
+              국제학교 학생에게는 조금 다른 과외가 필요합니다.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-              입학 준비에서 학교생활까지 이어지는 학습 관리. 유아뿐 아니라 초등학생 국제학교 재학생과
-              입학 준비생을 위한 프리미엄 방문 수업입니다.
+              국제학교에서는 단순히 문제를 많이 푸는 것만으로 충분하지 않습니다. 영어로 문제를 이해하고,
+              자기 생각을 정리하고, 문장과 에세이로 표현하는 능력이 중요합니다. 카리니에서는 학생의 학교
+              과정과 현재 수준을 확인한 뒤 필요한 영역을 중심으로 수업을 구성할 수 있습니다.
             </p>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {internationalCategories.map((category, index) => (
                 <div key={category.title} className="rounded-2xl bg-white p-4 shadow-sm">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-sky-light">

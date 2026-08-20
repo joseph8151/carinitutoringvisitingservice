@@ -27,7 +27,7 @@ export default function HomeTutoring() {
             className="absolute left-0 right-0 top-7 hidden border-t-2 border-dashed border-brand-dark/25 lg:block"
             aria-hidden="true"
           />
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {processSteps.map((step, index) => (
               <Reveal key={step.step} delayMs={index * 70}>
                 <div className="flex flex-col items-center text-center">

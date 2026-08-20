@@ -4,13 +4,19 @@ import Reveal from './Reveal'
 
 export default function SceneIllustrations() {
   return (
-    <section id="a-day-with-karini" className="scroll-mt-20 bg-white px-5 py-16 md:py-24">
+    <section id="a-day-with-karini" className="scroll-mt-20 bg-brand-cream px-5 py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold text-brand-sky-dark">A DAY WITH KARINI</p>
+          <p className="text-sm font-bold text-brand-sky-dark">ONE TUTORING, DIFFERENT EVERY DAY.</p>
           <h2 className="section-title-underline center mt-2 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">
-            배우고, 그리고, 노래하고, 움직이고
+            매주 똑같은 수업만 하지 않습니다.
           </h2>
+          <p className="mt-4 text-sm leading-relaxed text-brand-sub sm:text-base">
+            월요일에는 영어 그림책을 읽고, 다음 수업에는 동물 카드를 가지고 단어 게임을 하고, 또 다른 날에는
+            미술 활동을 영어와 결합할 수도 있습니다. 아이들은 어른보다 빠르게 지루함을 느낍니다. 그래서
+            카리니는 수업의 기본 목표는 유지하면서도 아이의 반응에 따라 활동과 소재를 다양하게 구성하는
+            수업을 지향합니다.
+          </p>
         </Reveal>
 
         <div className="mt-12 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">

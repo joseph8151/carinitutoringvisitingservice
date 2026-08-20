@@ -61,6 +61,7 @@ export default function AgePrograms() {
                     {group.range}
                   </span>
                   <h3 className="mt-2 font-display text-base font-bold text-brand-dark">{group.title}</h3>
+                  <p className="mt-2 max-w-[220px] text-[12.5px] leading-relaxed text-brand-sub">{group.description}</p>
                   <ul className="mt-3 flex flex-wrap justify-center gap-1.5">
                     {group.tags.map((tag) => (
                       <li

@@ -20,10 +20,17 @@ export default function LevelTest() {
               LEVEL TEST PREP
             </span>
             <h2 className="mt-4 font-display text-2xl font-extrabold leading-snug text-brand-dark sm:text-3xl">
-              영어유치원 · 어학원 레벨테스트 준비
+              시험을 보기 전, 무엇을 준비해야 할지부터 알려드립니다.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-              아이의 현재 영어 수준과 지원 예정 기관의 평가 영역을 고려해 필요한 영역을 중심으로 준비합니다.
+              영어유치원, 어학원, 국제학교를 준비하는 부모님께서 가장 어려워하는 부분은 이것입니다.
+            </p>
+            <p className="mt-3 inline-block rounded-2xl bg-white px-4 py-3 font-display text-[15px] font-bold text-brand-dark shadow-sm sm:text-base">
+              “도대체 어떤 시험을 준비해야 하나요?”
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-brand-dark/80 sm:text-base">
+              카리니에서는 아이의 지원 기관과 현재 수준을 바탕으로 준비 방향을 상담합니다. 필요한 경우 아래
+              영역을 집중적으로 준비할 수 있습니다.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -41,6 +48,10 @@ export default function LevelTest() {
                 </span>
               ))}
             </div>
+
+            <p className="mt-5 text-[13px] font-semibold leading-relaxed text-brand-dark/70 sm:text-sm">
+              무조건 어려운 문제를 많이 푸는 것보다 아이에게 부족한 영역을 먼저 찾는 것이 중요합니다.
+            </p>
 
             <a
               href="#contact"

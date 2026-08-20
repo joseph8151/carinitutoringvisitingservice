@@ -1,4 +1,4 @@
-import { areaGroups } from '../data/areas'
+import { areaGroups, consultationChecklist } from '../data/areas'
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
 
@@ -21,10 +21,12 @@ export default function Nationwide() {
               AREAS
             </span>
             <h2 className="mt-4 font-display text-2xl font-extrabold leading-snug text-brand-dark sm:text-3xl">
-              Karini Tutor가 찾아가는 곳
+              서울에만 있는 방문수업이 아닙니다.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-              서울 · 경기 · 인천을 중심으로 전국 주요 지역 방문수업 상담이 가능합니다.
+              서울 · 경기 · 인천뿐 아니라 부산, 대구, 대전, 광주, 울산, 세종 및 주요 지방 도시까지 상담할 수
+              있습니다. 지역에 따라 가능한 튜터와 수업 일정이 달라질 수 있으므로 상담 시 주소와 희망 수업
+              정보를 알려주세요.
             </p>
 
             <div className="mt-6 space-y-4">
@@ -45,6 +47,20 @@ export default function Nationwide() {
             <p className="mt-6 rounded-2xl bg-white/70 p-4 text-[13px] leading-relaxed text-brand-dark/80 sm:text-sm">
               다른 지역도 상담해 주세요. 튜터 가능 여부를 확인해드립니다.
             </p>
+
+            <div className="mt-6">
+              <p className="text-xs font-bold text-brand-sub">상담 시 알려주세요</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {consultationChecklist.map((item) => (
+                  <li key={item} className="rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-dark shadow-sm">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[12.5px] leading-relaxed text-brand-sub">
+                카리니 매니저가 내용을 확인한 후 아이에게 적합한 수업 방향을 안내해드립니다.
+              </p>
+            </div>
 
             <a
               href="#contact"

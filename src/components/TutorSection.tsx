@@ -51,7 +51,16 @@ export default function TutorSection() {
           ))}
         </div>
 
-        <Reveal className="mt-10 text-center" delayMs={200}>
+        <Reveal className="mx-auto mt-12 max-w-xl rounded-3xl bg-brand-cream/60 p-6 text-center sm:p-8" delayMs={160}>
+          <p className="text-xs font-bold text-brand-sky-dark">NOT JUST A TUTOR.</p>
+          <p className="mt-2 font-display text-lg font-extrabold text-brand-dark sm:text-xl">아이에게 기다려지는 선생님.</p>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-brand-sub sm:text-sm">
+            어릴 때 만난 좋은 선생님은 오래 기억됩니다. 영어 단어 하나를 더 외우게 하는 것보다 아이에게
+            “나는 배울 수 있어.”라는 마음을 만들어 주는 선생님. 카리니는 그런 만남을 연결하고 싶습니다.
+          </p>
+        </Reveal>
+
+        <Reveal className="mt-8 text-center" delayMs={220}>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 rounded-full bg-brand-dark px-7 py-3.5 text-[15px] font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5"
