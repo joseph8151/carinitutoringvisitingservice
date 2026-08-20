@@ -1,12 +1,14 @@
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
+import WaveDivider from './decor/WaveDivider'
 
 const playActivities = ['노래', '그림책', '플래시카드', '역할놀이', '장난감', '오감 활동', '생활 영어', '놀이 중심 영어 노출']
 
 export default function PlayEnglish() {
   return (
-    <section id="p-play-english-focus" className="scroll-mt-20 overflow-hidden bg-white px-5 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="p-play-english-focus" className="scroll-mt-20 overflow-hidden bg-white">
+      <WaveDivider color="#FFFFFF" />
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <div className="grid grid-cols-1 items-center gap-10 rounded-[2.5rem] bg-brand-pastel-yellow p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:p-14">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-brand-dark shadow-sm">
@@ -47,7 +49,8 @@ export default function PlayEnglish() {
               <Icon name="toy" className="relative h-32 w-32 animate-float sm:h-40 sm:w-40" />
               <Icon name="star" className="absolute -top-2 right-6 h-10 w-10 animate-wiggle" />
               <Icon name="cloud" className="absolute bottom-2 left-2 h-14 w-14 animate-float-slow" />
-              <Icon name="balloon" className="absolute -right-2 bottom-8 h-12 w-12 animate-float" />
+              <Icon name="chick" className="absolute -right-2 bottom-4 h-16 w-16 animate-float" />
+              <Icon name="balloon" className="absolute -left-4 top-6 h-10 w-10 animate-float-slow" />
             </div>
           </Reveal>
         </div>

@@ -1,4 +1,5 @@
 import FloatingShapes from './decor/FloatingShapes'
+import HeroIllustration from './decor/HeroIllustration'
 import Icon from './icons/Icon'
 
 export default function Hero() {
@@ -39,10 +40,14 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-14 grid w-full max-w-3xl grid-cols-3 gap-3 sm:gap-6">
+        <div className="mt-10 w-full sm:mt-14">
+          <HeroIllustration />
+        </div>
+
+        <div className="mt-8 grid w-full max-w-3xl grid-cols-3 gap-3 sm:mt-10 sm:gap-6">
           {[
             { icon: 'house' as const, label: '집으로 찾아가는 수업' },
-            { icon: 'star' as const, label: '만 2세부터 상담 가능' },
+            { icon: 'chick' as const, label: '만 2세부터 상담 가능' },
             { icon: 'globe' as const, label: '유아부터 국제학교까지' },
           ].map((item) => (
             <div

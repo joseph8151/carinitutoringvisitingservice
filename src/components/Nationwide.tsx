@@ -12,6 +12,8 @@ export default function Nationwide() {
               <Icon name="map" className="h-32 w-32 sm:h-40 sm:w-40" />
               <Icon name="star" className="absolute right-8 top-8 h-8 w-8 animate-wiggle" />
               <Icon name="cloud" className="absolute bottom-6 left-4 h-12 w-12 animate-float-slow" />
+              <Icon name="chick" className="absolute -bottom-3 right-6 h-14 w-14 animate-float" />
+              <Icon name="flag" className="absolute -left-2 top-1/2 h-10 w-10 -translate-y-1/2 animate-wiggle" />
             </div>
           </Reveal>
 

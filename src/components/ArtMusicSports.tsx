@@ -1,5 +1,6 @@
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
+import WaveDivider from './decor/WaveDivider'
 import type { IconKey } from '../data/types'
 
 interface Block {
@@ -51,8 +52,9 @@ const blocks: Block[] = [
 
 export default function ArtMusicSports() {
   return (
-    <section className="bg-brand-cream px-5 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section className="bg-brand-cream">
+      <WaveDivider color="#FFF9E8" />
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold text-brand-sky-dark">ART · MUSIC · SPORTS</p>
           <h2 className="section-title-underline center mt-2 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">

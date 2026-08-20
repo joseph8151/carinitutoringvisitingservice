@@ -17,6 +17,8 @@ export type IconKey =
   | 'house'
   | 'map'
   | 'chat'
+  | 'chick'
+  | 'flag'
 
 export interface ProgramCard {
   id: string

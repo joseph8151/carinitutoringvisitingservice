@@ -1,9 +1,11 @@
 import { mainNavLinks } from '../data/nav'
+import WaveDivider from './decor/WaveDivider'
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark px-5 py-12 text-white/70 md:py-16">
-      <div className="mx-auto max-w-6xl">
+    <footer className="bg-brand-dark text-white/70">
+      <WaveDivider color="#263238" />
+      <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
             <p className="font-display text-lg font-extrabold tracking-wide text-white">KARINI TUTORING</p>

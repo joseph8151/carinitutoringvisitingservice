@@ -1,16 +1,18 @@
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
+import WaveDivider from './decor/WaveDivider'
 
 export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden bg-brand-yellow px-5 py-16 md:py-20">
+    <section className="relative overflow-hidden bg-brand-yellow">
+      <WaveDivider color="#FFD84D" />
       <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true">
         <Icon name="cloud" className="absolute -left-4 top-6 h-20 w-20" />
         <Icon name="star" className="absolute right-8 top-10 h-10 w-10" />
         <Icon name="rainbow" className="absolute bottom-4 left-1/3 h-16 w-16" />
       </div>
 
-      <Reveal className="relative mx-auto max-w-2xl text-center">
+      <Reveal className="relative mx-auto max-w-2xl px-5 py-16 text-center md:py-20">
         <h2 className="font-display text-2xl font-extrabold leading-snug text-brand-dark sm:text-3xl">
           우리 아이는 어떤 수업이 맞을까요?
         </h2>

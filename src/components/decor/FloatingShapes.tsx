@@ -15,6 +15,7 @@ const shapes: Shape[] = [
   { icon: 'pencil', className: 'top-[38%] right-[2%] animate-wiggle', size: 'w-10 h-10 md:w-14 md:h-14' },
   { icon: 'balloon', className: 'bottom-[8%] right-[16%] animate-float', size: 'w-10 h-10 md:w-12 md:h-12' },
   { icon: 'cloud', className: 'bottom-[30%] right-[30%] animate-float-slow', size: 'w-10 h-10 md:w-14 md:h-14' },
+  { icon: 'chick', className: 'bottom-[4%] left-[22%] animate-float', size: 'w-12 h-12 md:w-16 md:h-16' },
 ]
 
 export default function FloatingShapes() {

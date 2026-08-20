@@ -1,0 +1,9 @@
+name = "karini-tutoring"
+compatibility_date = "2025-01-01"
+
+# Pure static-asset Worker: no server-side script, just serves the Vite
+# build output. "npm run build" (Cloudflare's Build command) must run
+# before "wrangler deploy" so ./dist exists.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

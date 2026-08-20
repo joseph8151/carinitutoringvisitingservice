@@ -1,14 +1,14 @@
 export interface WhyItem {
   title: string
   description: string
-  icon: 'star' | 'house' | 'blocks' | 'chat' | 'book' | 'map'
+  icon: 'chick' | 'house' | 'blocks' | 'chat' | 'book' | 'map'
 }
 
 export const whyKariniItems: WhyItem[] = [
   {
     title: '만 2세부터',
     description: '아이의 첫 배움부터 시작할 수 있습니다.',
-    icon: 'star',
+    icon: 'chick',
   },
   {
     title: '집으로 찾아가는 수업',

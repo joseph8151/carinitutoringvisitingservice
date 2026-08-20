@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { faqItems } from '../data/faq'
 import Reveal from './Reveal'
+import WaveDivider from './decor/WaveDivider'
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-brand-cream px-5 py-16 md:py-24">
-      <div className="mx-auto max-w-3xl">
+    <section id="faq" className="scroll-mt-20 bg-brand-cream">
+      <WaveDivider color="#FFF9E8" />
+      <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
         <Reveal className="text-center">
           <p className="text-sm font-bold text-brand-sky-dark">FAQ</p>
           <h2 className="section-title-underline center mt-2 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">

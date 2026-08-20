@@ -25,6 +25,9 @@ npm run preview
 Formspree Form Endpoint만 사용하며, 실제 수신 이메일 주소는 Formspree 대시보드에서만
 설정합니다(코드에 하드코딩하지 않습니다).
 
+현재 기본 엔드포인트(`https://formspree.io/f/mwleaakp`)가 `ContactForm` 컴포넌트에 이미
+연결되어 있어 별도 설정 없이도 바로 동작합니다. 다른 Formspree Form을 사용하려면:
+
 1. Formspree에서 새 Form을 만들고, 알림을 받을 이메일 주소를 Formspree 대시보드에서 등록합니다.
 2. 발급받은 Form Endpoint(`https://formspree.io/f/xxxxabcd` 형태)를 복사합니다.
 3. 프로젝트 루트에 `.env` 파일을 만들고(`.env.example` 참고) 아래와 같이 설정합니다.
@@ -33,10 +36,32 @@ Formspree Form Endpoint만 사용하며, 실제 수신 이메일 주소는 Forms
 VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxabcd
 ```
 
-4. 개발 서버를 재시작하면 상담폼이 해당 엔드포인트로 제출됩니다. 값이 설정되지 않은 경우
-   `YOUR_FORMSPREE_ENDPOINT`로 대체되며, 실제 배포 전에는 반드시 값을 채워야 합니다.
+4. 개발 서버를 재시작(또는 재배포)하면 상담폼이 해당 엔드포인트로 제출됩니다.
 
 `.env` 파일은 `.gitignore`에 포함되어 있어 저장소에 커밋되지 않습니다.
+
+## 배포 (Cloudflare Workers)
+
+`wrangler.toml`에 정적 사이트를 서빙하는 Cloudflare Worker(정적 애셋 전용, 서버 코드 없음)로
+설정되어 있으며, `www.karinitutoring.com` 커스텀 도메인으로 서비스됩니다.
+
+Cloudflare 대시보드(Workers & Pages → 해당 프로젝트 → Settings → Build)에서 Git 연동으로
+자동 배포되도록 구성되어 있다면 아래 두 값을 설정하세요.
+
+- **Build command**: `npm run build`
+- **Root directory**: `/`
+
+배포/버전 명령은 기본값(`npx wrangler deploy`, `npx wrangler versions upload`)을 그대로
+사용하면 됩니다. `wrangler.toml`이 `./dist`를 정적 애셋 디렉터리로 지정하고 있으므로,
+Build command가 먼저 `dist/`를 생성한 뒤 wrangler가 그 내용을 업로드합니다.
+
+로컬에서 수동 배포하려면:
+
+```bash
+npm run build
+npx wrangler login   # 최초 1회
+npm run deploy
+```
 
 ## 프로젝트 구조
 

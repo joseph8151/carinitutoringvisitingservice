@@ -195,6 +195,29 @@ export default function Icon({ name, className = 'w-8 h-8' }: IconProps) {
           <circle cx="31" cy="21" r="1.8" fill="#263238" />
         </svg>
       )
+    case 'chick':
+      return (
+        <svg {...common}>
+          <path d="M18 37c1-2 3-2 4 0M26 37c1-2 3-2 4 0" stroke="#263238" strokeWidth="1.8" strokeLinecap="round" />
+          <ellipse cx="24" cy="26" rx="13" ry="11" fill="#FFD84D" stroke="#263238" strokeWidth="2" />
+          <circle cx="24" cy="15" r="9" fill="#FFD84D" stroke="#263238" strokeWidth="2" />
+          <path d="M24 6c1.5 0 2.5 1.4 2 3-1-.4-2-.4-2 0-1-.4-2-.4-2 0-.5-1.6.5-3 2-3Z" fill="#FF9F87" stroke="#263238" strokeWidth="1.4" strokeLinejoin="round" />
+          <ellipse cx="10" cy="27" rx="4" ry="6" fill="#F0C22E" stroke="#263238" strokeWidth="1.6" transform="rotate(-20 10 27)" />
+          <ellipse cx="38" cy="27" rx="4" ry="6" fill="#F0C22E" stroke="#263238" strokeWidth="1.6" transform="rotate(20 38 27)" />
+          <circle cx="20" cy="14" r="1.7" fill="#263238" />
+          <circle cx="28" cy="14" r="1.7" fill="#263238" />
+          <circle cx="17" cy="18" r="2" fill="#FF9F87" opacity="0.7" />
+          <circle cx="31" cy="18" r="2" fill="#FF9F87" opacity="0.7" />
+          <path d="M22 18l2 1.8 2-1.8" fill="#FF9F87" stroke="#263238" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'flag':
+      return (
+        <svg {...common}>
+          <path d="M8 10v28" stroke="#263238" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 10 22 17 8 24Z" fill="#FF9F87" stroke="#263238" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
+      )
     default:
       return null
   }

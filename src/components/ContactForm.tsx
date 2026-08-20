@@ -9,7 +9,7 @@ import {
 import { getSubRegionsForSido, sidoList, sidoWithSubRegions } from '../data/regions'
 import Reveal from './Reveal'
 
-const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'YOUR_FORMSPREE_ENDPOINT'
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mwleaakp'
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
 

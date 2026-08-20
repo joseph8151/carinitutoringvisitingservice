@@ -1,11 +1,13 @@
 import { internationalExams, internationalSubjects } from '../data/levelTestAndSchool'
 import Icon from './icons/Icon'
 import Reveal from './Reveal'
+import WaveDivider from './decor/WaveDivider'
 
 export default function InternationalSchool() {
   return (
-    <section id="international-school" className="scroll-mt-20 bg-brand-dark px-5 py-16 text-white md:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="international-school" className="scroll-mt-20 bg-brand-dark text-white">
+      <WaveDivider color="#263238" />
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-yellow">
             PREMIUM · INTERNATIONAL SCHOOL TUTORING
