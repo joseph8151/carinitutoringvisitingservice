@@ -53,7 +53,8 @@ Cloudflare 대시보드(Workers & Pages → 해당 프로젝트 → Settings →
 
 배포/버전 명령은 기본값(`npx wrangler deploy`, `npx wrangler versions upload`)을 그대로
 사용하면 됩니다. `wrangler.toml`이 `./dist`를 정적 애셋 디렉터리로 지정하고 있으므로,
-Build command가 먼저 `dist/`를 생성한 뒤 wrangler가 그 내용을 업로드합니다.
+먼저 `dist/`가 만들어져야 합니다. `wrangler.toml`의 `[build]` 설정이 배포 직전에
+`npm run build`를 실행하므로, 대시보드의 Build command가 비어 있어도 배포됩니다.
 
 로컬에서 수동 배포하려면:
 
