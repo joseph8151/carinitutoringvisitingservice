@@ -67,9 +67,8 @@ npm run deploy
 
 ```text
 src/
-  components/       # Header, Hero, ProgramGrid, AgePrograms, ContactForm 등 섹션 컴포넌트
-  components/icons/ # 손그림 스타일 SVG 아이콘 세트
-  components/decor/ # Hero용 플로팅 장식 요소
+  components/       # Header, Hero, Ages, Subjects, ContactForm 등 섹션 컴포넌트
+  components/art/   # 신발, 현관, 과목별 그림 등 SVG 일러스트
   data/             # 프로그램, 연령대, FAQ, 후기, 지역, 폼 옵션 등 콘텐츠 데이터
 ```
 
