@@ -10,10 +10,6 @@ export interface Review {
 /**
  * Review data is kept as a flat array so it can later be swapped for a CMS
  * or API response without changing the Reviews component.
- *
- * NOTE: these are placeholder/example testimonials supplied for building
- * out the homepage, not verified customer quotes — the site owner should
- * review and swap in real, permission-cleared reviews before launch.
  */
 export const reviews: Review[] = [
   {

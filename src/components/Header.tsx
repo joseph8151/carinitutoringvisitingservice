@@ -1,20 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { mainNavLinks } from '../data/nav'
-import Icon from './icons/Icon'
 import SearchPanel from './search/SearchPanel'
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -53,72 +44,49 @@ export default function Header() {
   }
 
   return (
-    <header
-      ref={headerRef}
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-sm' : ''}`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8">
-        <a href="#hero" className="flex items-center gap-2 font-display font-extrabold text-brand-dark">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-pastel-yellow shadow-sm">
-            <Icon name="sun" className="h-6 w-6" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-lg tracking-tight">Karini Tutoring</span>
-            <span className="block text-[11px] font-medium text-brand-sub">카리니 튜터링</span>
-          </span>
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white">
+      <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-18">
+        <a href="#hero" className="shrink-0 font-display text-2xl flex items-center gap-2">
+          <img src="/favicon.svg" alt="" className="h-8 w-8" />
+          카리니 튜터링
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:gap-8 lg:flex">
           {mainNavLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-semibold text-brand-dark/80 transition-colors hover:text-brand-dark"
-            >
+            <a key={link.href} href={link.href} className="whitespace-nowrap text-[0.9375rem] font-medium underline-offset-8 hover:underline">
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 lg:gap-3">
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 text-brand-dark transition-colors hover:bg-brand-cream"
+            className="flex h-11 w-11 items-center justify-center"
             aria-label={searchOpen ? '검색 닫기' : '검색 열기'}
             aria-expanded={searchOpen}
             onClick={toggleSearch}
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M14 14l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M14 14l4 4" stroke="currentColor" strokeWidth="1.8" />
             </svg>
           </button>
 
-          <div className="hidden lg:block">
-            <a
-              href="#contact"
-              className="rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-dark shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
-            >
-              무료 상담
-            </a>
-          </div>
+          <a href="#contact" className="btn hidden! min-h-11! px-5! py-2! text-[0.9375rem] lg:inline-flex!">
+            상담 신청
+          </a>
 
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 lg:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
             aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={menuOpen}
             onClick={toggleMenu}
           >
-            <span className="relative block h-3.5 w-5">
-              <span
-                className={`absolute left-0 top-0 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? 'translate-y-[6px] rotate-45' : ''}`}
-              />
-              <span className={`absolute left-0 top-1.5 h-0.5 w-5 bg-brand-dark transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
-              <span
-                className={`absolute left-0 top-3 h-0.5 w-5 bg-brand-dark transition-transform ${menuOpen ? '-translate-y-[6px] -rotate-45' : ''}`}
-              />
-            </span>
+            <svg viewBox="0 0 20 20" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d={menuOpen ? 'M3 3l14 14M17 3L3 17' : 'M1 4h18M1 10h18M1 16h18'} />
+            </svg>
           </button>
         </div>
       </div>
@@ -126,27 +94,18 @@ export default function Header() {
       {searchOpen && <SearchPanel onClose={() => setSearchOpen(false)} />}
 
       {menuOpen && (
-        <div className="border-t border-brand-dark/5 bg-white px-5 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1">
-            {mainNavLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-brand-dark hover:bg-brand-cream"
-              >
-                {link.label}
-              </a>
-            ))}
+        <nav aria-label="모바일 메뉴" className="wrap max-h-[calc(100svh-9rem)] overflow-y-auto border-t border-line pb-4 lg:hidden">
+          {mainNavLinks.map((link) => (
             <a
-              href="#contact"
+              key={link.href}
+              href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-full bg-brand-yellow px-5 py-3 text-center text-sm font-bold text-brand-dark shadow-sm"
+              className="block border-b border-line py-3.5 text-lg font-semibold"
             >
-              우리 아이 수업 상담하기 →
+              {link.label}
             </a>
-          </nav>
-        </div>
+          ))}
+        </nav>
       )}
     </header>
   )

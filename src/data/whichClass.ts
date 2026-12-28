@@ -1,40 +1,13 @@
-import type { IconKey } from './types'
-
-export interface WhichClassCard {
-  number: string
-  title: string
-  sub: string
-  icon: IconKey
-  bg: string
+export interface WhichClassRow {
+  situation: string
+  answer: string
+  href: string
 }
 
-export const whichClassCards: WhichClassCard[] = [
-  {
-    number: '01',
-    title: '놀이 중심 수업',
-    sub: '만 2~5세',
-    icon: 'toy',
-    bg: 'bg-brand-pastel-yellow',
-  },
-  {
-    number: '02',
-    title: '영어 학습 수업',
-    sub: 'Phonics · Reading · Speaking',
-    icon: 'blocks',
-    bg: 'bg-brand-sky-light',
-  },
-  {
-    number: '03',
-    title: '초등 학습 관리',
-    sub: 'English · Math · Homework',
-    icon: 'pencil',
-    bg: 'bg-[#E4F7EF]',
-  },
-  {
-    number: '04',
-    title: '국제학교 준비',
-    sub: 'International School · Level Test',
-    icon: 'globe',
-    bg: 'bg-[#FFE7E0]',
-  },
+/** Entry points for parents who don't know which class to ask for yet. */
+export const whichClassRows: WhichClassRow[] = [
+  { situation: '아직 어려서 놀이처럼 시작하고 싶어요', answer: '놀이 중심 수업 (만 2~5세)', href: '#ages' },
+  { situation: '파닉스와 읽기, 말하기를 배울 때가 됐어요', answer: '영어 학습 수업', href: '#p-english' },
+  { situation: '학교 공부와 숙제를 봐주면 좋겠어요', answer: '초등 학습 관리', href: '#p-elementary' },
+  { situation: '국제학교나 레벨테스트를 앞두고 있어요', answer: '국제학교·레벨테스트 준비', href: '#international-school' },
 ]

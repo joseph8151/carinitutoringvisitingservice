@@ -11,6 +11,8 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
+    "@fontsource/jua": "^6.0.0",
+    "pretendard": "^1.3.9",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

@@ -1,9 +1,13 @@
 name = "carinitutoringvisitingservice"
 compatibility_date = "2025-01-01"
 
+# Wrangler runs this before every deploy / versions upload, so ./dist always
+# exists even when no Build command is set in the Cloudflare dashboard.
+[build]
+command = "npm run build"
+
 # Pure static-asset Worker: no server-side script, just serves the Vite
-# build output. "npm run build" (Cloudflare's Build command) must run
-# before "wrangler deploy" so ./dist exists.
+# build output.
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
