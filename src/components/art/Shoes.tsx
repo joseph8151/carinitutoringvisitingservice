@@ -37,10 +37,10 @@ function Shoe({ kind, color, sole = '#fff', lining = '#3a3530', trim = '#fff' }:
       {kind === 'baby' && (
         <>
           {/* duck face on the toe */}
-          <circle cx="20" cy="22" r="3.6" fill="#24221f" />
-          <circle cx="43" cy="22" r="3.6" fill="#24221f" />
-          <path d="M20 33C24 26 39 26 43 33C39 41 24 41 20 33Z" fill="#e8702a" />
-          <path d="M22 33.5H41" stroke="#a84a12" strokeWidth="1.6" />
+          <circle cx="20" cy="22" r="3.6" fill="#22303d" />
+          <circle cx="43" cy="22" r="3.6" fill="#22303d" />
+          <path d="M20 33C24 26 39 26 43 33C39 41 24 41 20 33Z" fill="#dd8344" />
+          <path d="M22 33.5H41" stroke="#a85f2b" strokeWidth="1.6" />
           <path d="M10 60L53 56L52 65L12 69Z" fill={trim} />
         </>
       )}

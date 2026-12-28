@@ -46,12 +46,12 @@ export default function Header() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-18">
-        <a href="#hero" className="shrink-0 font-display text-2xl flex items-center gap-2">
+        <a href="#hero" className="shrink-0 font-display font-extrabold text-2xl flex items-center gap-2">
           <img src="/favicon.svg" alt="" className="h-8 w-8" />
           카리니 튜터링
         </a>
 
-        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        <nav aria-label="주 메뉴" className="hidden items-center gap-4 xl:gap-8 lg:flex">
           {mainNavLinks.map((link) => (
             <a key={link.href} href={link.href} className="whitespace-nowrap text-[0.9375rem] font-medium underline-offset-8 hover:underline">
               {link.label}

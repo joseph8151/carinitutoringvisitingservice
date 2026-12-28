@@ -2,7 +2,7 @@ import { internationalCategories, levelTestBadges, levelTestDomains } from '../d
 
 export default function SchoolPrep() {
   return (
-    <section className="band on-dark bg-blue text-white">
+    <section className="band on-dark bg-navy text-white">
       <div className="wrap">
         <div id="international-school" className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
@@ -18,7 +18,7 @@ export default function SchoolPrep() {
           <dl className="border-t border-white/30">
             {internationalCategories.map((category) => (
               <div key={category.title} className="grid gap-x-6 border-b border-white/30 py-4 sm:grid-cols-[7rem_1fr]">
-                <dt className="font-display text-lg">{category.title}</dt>
+                <dt className="font-display font-extrabold text-lg">{category.title}</dt>
                 <dd className="text-white/85">{category.items.join(', ')}</dd>
               </div>
             ))}

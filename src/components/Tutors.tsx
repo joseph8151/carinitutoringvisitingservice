@@ -10,7 +10,7 @@ const checkItems = [
 
 export default function Tutors() {
   return (
-    <section id="tutors" className="band bg-pink">
+    <section id="tutors" className="band bg-blush">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-20">
           <div>
@@ -34,7 +34,7 @@ export default function Tutors() {
           </div>
 
           <div className="self-start rounded-[1.75rem] bg-white p-7 sm:p-9">
-            <h3 className="font-display text-xl">매칭 전에 확인하는 것</h3>
+            <h3 className="font-display font-extrabold text-lg">매칭 전에 확인하는 것</h3>
             <ul className="mt-4">
               {checkItems.map((item) => (
                 <li key={item} className="border-t border-line py-2.5">
@@ -42,7 +42,7 @@ export default function Tutors() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-7 font-display text-xl">상담할 수 있는 선생님</h3>
+            <h3 className="mt-7 font-display font-extrabold text-lg">상담할 수 있는 선생님</h3>
             <p className="mt-2 text-sub">원어민, 이중언어, 유아 전문, 국제학교 과목, 미술, 음악 선생님</p>
             <a href="#contact" className="btn mt-7 w-full">
               선생님 매칭 상담하기
@@ -53,7 +53,7 @@ export default function Tutors() {
         <dl className="mt-16 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
           {whyKariniItems.map((item) => (
             <div key={item.title}>
-              <dt className="font-display text-xl">{item.title}</dt>
+              <dt className="font-display font-extrabold text-lg">{item.title}</dt>
               <dd className="mt-1.5">{item.description}</dd>
             </div>
           ))}

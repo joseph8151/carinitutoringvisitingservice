@@ -9,7 +9,7 @@ export default function Areas() {
           {areaGroups.map((group) => (
             <div key={group.city} className="grid gap-x-10 border-b border-line py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline">
               <dt className="font-semibold text-sub">{group.city}</dt>
-              <dd className="flex flex-wrap gap-x-[0.8em] font-display text-[clamp(1.4rem,3.2vw,2.35rem)] leading-normal">
+              <dd className="flex flex-wrap gap-x-[0.8em] font-display font-extrabold text-[clamp(1.2rem,2.3vw,1.7rem)] leading-normal">
                 {group.places.map((place) => (
                   <span key={place}>{place}</span>
                 ))}

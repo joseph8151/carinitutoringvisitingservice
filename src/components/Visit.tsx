@@ -15,10 +15,10 @@ export default function Visit() {
           </div>
           <ol className="space-y-6">
             {processSteps.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[3.5rem_1fr] items-center gap-x-5">
+              <li key={step.title} className="grid grid-cols-[3rem_1fr] items-center gap-x-6">
                 <PaperShape index={index} label={String(index + 1)} className="w-full" />
                 <div>
-                  <h3 className="font-display text-[1.375rem]">{step.title}</h3>
+                  <h3 className="font-display font-extrabold text-lg">{step.title}</h3>
                   <p className="text-sub">{step.description}</p>
                 </div>
               </li>
@@ -38,7 +38,7 @@ export default function Visit() {
           <dl className="space-y-5 lg:pt-2">
             {scenes.map((scene) => (
               <div key={scene.id}>
-                <dt className="font-display text-xl">{scene.title}</dt>
+                <dt className="font-display font-extrabold text-lg">{scene.title}</dt>
                 <dd className="text-sub">{scene.copy}</dd>
               </div>
             ))}

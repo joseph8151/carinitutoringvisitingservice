@@ -78,7 +78,7 @@ function ConsultationForm() {
   if (status === 'success') {
     return (
       <div className="rounded-[1.75rem] bg-white p-8 sm:p-12" role="status">
-        <h3 className="font-display text-[1.75rem]">상담 신청을 받았습니다</h3>
+        <h3 className="font-display font-extrabold text-[1.75rem]">상담 신청을 받았습니다</h3>
         <p className="mt-3 text-sub">아이에게 맞는 수업과 선생님을 확인한 뒤 연락드리겠습니다.</p>
       </div>
     )
@@ -91,7 +91,7 @@ function ConsultationForm() {
 
         <div className="sm:col-span-1">
           <label htmlFor="guardianName" className="font-bold">
-            보호자 이름 <span className="text-red">*</span>
+            보호자 이름 <span className="text-coral">*</span>
           </label>
           <input
             id="guardianName"
@@ -107,7 +107,7 @@ function ConsultationForm() {
 
         <div className="sm:col-span-1">
           <label htmlFor="phone" className="font-bold">
-            연락처 <span className="text-red">*</span>
+            연락처 <span className="text-coral">*</span>
           </label>
           <input
             id="phone"
@@ -123,7 +123,7 @@ function ConsultationForm() {
 
         <div className="sm:col-span-2">
           <label htmlFor="childAge" className="font-bold">
-            아이 연령 <span className="text-red">*</span>
+            아이 연령 <span className="text-coral">*</span>
           </label>
           <select
             id="childAge"
@@ -159,7 +159,7 @@ function ConsultationForm() {
               >
                 <input
                   type="checkbox"
-                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-navy"
                   checked={checked}
                   onChange={() => setSelectedClasses((prev) => toggleValue(prev, option))}
                 />
@@ -305,7 +305,7 @@ function ConsultationForm() {
               >
                 <input
                   type="checkbox"
-                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-navy"
                   checked={checked}
                   onChange={() => setPreferredDays((prev) => toggleValue(prev, option))}
                 />
@@ -330,7 +330,7 @@ function ConsultationForm() {
               >
                 <input
                   type="checkbox"
-                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-navy"
                   checked={checked}
                   onChange={() => setPreferredTimes((prev) => toggleValue(prev, option))}
                 />
@@ -357,7 +357,7 @@ function ConsultationForm() {
       </div>
 
       {status === 'error' && (
-        <p className="mt-6 border-l-4 border-red pl-4 font-semibold" role="alert">
+        <p className="mt-6 border-l-4 border-coral pl-4 font-semibold" role="alert">
           상담 신청 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.
         </p>
       )}
@@ -375,7 +375,7 @@ function ConsultationForm() {
 
 export default function ContactForm() {
   return (
-    <section id="contact" className="band bg-sun">
+    <section id="contact" className="band bg-butter">
       <div className="wrap grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-20">
         <div>
           <h2 className="title">아이 이야기를 들려주세요</h2>
