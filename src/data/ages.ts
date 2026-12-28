@@ -37,7 +37,7 @@ export const ageProgramGroups: AgeProgram[] = [
   },
   {
     id: 'elementary',
-    range: 'Elementary',
+    range: '초등학생',
     title: '학습력을 키우는 수업',
     description:
       '아이의 목표에 따라 보다 분명한 학습 중심 프로그램을 구성합니다. 영어, 수학, 국제학교 과목, 학교 공부, 레벨테스트 및 시험 준비까지 가능합니다.',

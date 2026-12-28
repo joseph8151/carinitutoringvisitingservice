@@ -8,8 +8,7 @@ import {
   preferredTimeOptions,
 } from '../data/formOptions'
 import { getSubRegionsForSido, sidoList, sidoWithSubRegions } from '../data/regions'
-import Icon from './icons/Icon'
-import Reveal from './Reveal'
+import { consultationChecklist } from '../data/areas'
 
 const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mwleaakp'
 
@@ -17,6 +16,10 @@ type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 function toggleValue(list: string[], value: string): string[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+}
+
+function optionClass(checked: boolean): string {
+  return `flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.9375rem] ${checked ? 'font-semibold' : ''}`
 }
 
 function ConsultationForm() {
@@ -74,24 +77,21 @@ function ConsultationForm() {
 
   if (status === 'success') {
     return (
-      <div className="mx-auto flex max-w-xl flex-col items-center rounded-3xl bg-white p-10 text-center shadow-sm">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-pastel-yellow text-3xl">🎈</span>
-        <h3 className="mt-5 font-display text-xl font-extrabold text-brand-dark">상담 신청이 완료되었습니다!</h3>
-        <p className="mt-3 text-sm leading-relaxed text-brand-sub">
-          아이에게 맞는 수업과 선생님을 확인한 후 상담을 진행하겠습니다.
-        </p>
+      <div className="rounded-[1.75rem] bg-white p-8 sm:p-12" role="status">
+        <h3 className="font-display text-[1.75rem]">상담 신청을 받았습니다</h3>
+        <p className="mt-3 text-sub">아이에게 맞는 수업과 선생님을 확인한 뒤 연락드리겠습니다.</p>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-3xl rounded-3xl bg-white p-6 shadow-sm sm:p-9">
+    <form onSubmit={handleSubmit} className="rounded-[1.75rem] bg-white p-5 sm:p-10">
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <legend className="sr-only">보호자 및 아이 정보</legend>
 
         <div className="sm:col-span-1">
-          <label htmlFor="guardianName" className="text-sm font-bold text-brand-dark">
-            보호자 이름 <span className="text-brand-coral">*</span>
+          <label htmlFor="guardianName" className="font-bold">
+            보호자 이름 <span className="text-red">*</span>
           </label>
           <input
             id="guardianName"
@@ -100,14 +100,14 @@ function ConsultationForm() {
             required
             value={guardianName}
             onChange={(e) => setGuardianName(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-brand-dark/10 px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+            className="field"
             placeholder="예: 김민지"
           />
         </div>
 
         <div className="sm:col-span-1">
-          <label htmlFor="phone" className="text-sm font-bold text-brand-dark">
-            연락처 <span className="text-brand-coral">*</span>
+          <label htmlFor="phone" className="font-bold">
+            연락처 <span className="text-red">*</span>
           </label>
           <input
             id="phone"
@@ -116,14 +116,14 @@ function ConsultationForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-brand-dark/10 px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+            className="field"
             placeholder="010-0000-0000"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="childAge" className="text-sm font-bold text-brand-dark">
-            아이 연령 <span className="text-brand-coral">*</span>
+          <label htmlFor="childAge" className="font-bold">
+            아이 연령 <span className="text-red">*</span>
           </label>
           <select
             id="childAge"
@@ -131,7 +131,7 @@ function ConsultationForm() {
             required
             value={childAge}
             onChange={(e) => setChildAge(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-brand-dark/10 bg-white px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+            className="field"
           >
             <option value="" disabled>
               아이 연령을 선택해주세요
@@ -145,25 +145,21 @@ function ConsultationForm() {
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
-        <legend className="text-sm font-bold text-brand-dark">
-          원하는 수업 <span className="font-normal text-brand-sub">(복수 선택 가능)</span>
+      <fieldset className="mt-9">
+        <legend className="font-bold">
+          원하는 수업 <span className="font-normal text-sub">(복수 선택 가능)</span>
         </legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="mt-2 grid grid-cols-1 gap-x-4 min-[360px]:grid-cols-2 sm:grid-cols-3">
           {classInterestOptions.map((option) => {
             const checked = selectedClasses.includes(option)
             return (
               <label
                 key={option}
-                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-semibold transition-colors ${
-                  checked
-                    ? 'border-brand-yellow bg-brand-pastel-yellow text-brand-dark'
-                    : 'border-brand-dark/10 text-brand-dark/70 hover:border-brand-dark/20'
-                }`}
+                className={optionClass(checked)}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-brand-yellow-dark"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
                   checked={checked}
                   onChange={() => setSelectedClasses((prev) => toggleValue(prev, option))}
                 />
@@ -174,11 +170,11 @@ function ConsultationForm() {
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
-        <legend className="text-sm font-bold text-brand-dark">희망 지역</legend>
+      <fieldset className="mt-9">
+        <legend className="font-bold">희망 지역</legend>
         <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="sido" className="text-xs font-semibold text-brand-sub">
+            <label htmlFor="sido" className="text-[0.9375rem] text-sub">
               시/도
             </label>
             <select
@@ -189,7 +185,7 @@ function ConsultationForm() {
                 setSido(e.target.value)
                 setSigungu('')
               }}
-              className="mt-1.5 w-full rounded-xl border border-brand-dark/10 bg-white px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+              className="field"
             >
               <option value="">선택해주세요</option>
               {sidoList.map((s) => (
@@ -201,7 +197,7 @@ function ConsultationForm() {
           </div>
 
           <div>
-            <label htmlFor="sigungu" className="text-xs font-semibold text-brand-sub">
+            <label htmlFor="sigungu" className="text-[0.9375rem] text-sub">
               시/군/구
             </label>
             {hasCuratedSubRegion && subRegions ? (
@@ -210,7 +206,7 @@ function ConsultationForm() {
                 name="sigungu"
                 value={sigungu}
                 onChange={(e) => setSigungu(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-brand-dark/10 bg-white px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+                className="field"
               >
                 <option value="">선택해주세요</option>
                 {subRegions.map((r) => (
@@ -227,13 +223,13 @@ function ConsultationForm() {
                 value={sigungu}
                 onChange={(e) => setSigungu(e.target.value)}
                 placeholder="시/군/구 직접 입력"
-                className="mt-1.5 w-full rounded-xl border border-brand-dark/10 px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+                className="field"
               />
             )}
           </div>
 
           <div>
-            <label htmlFor="detailArea" className="text-xs font-semibold text-brand-sub">
+            <label htmlFor="detailArea" className="text-[0.9375rem] text-sub">
               상세 지역
             </label>
             <input
@@ -243,19 +239,19 @@ function ConsultationForm() {
               value={detailArea}
               onChange={(e) => setDetailArea(e.target.value)}
               placeholder="예: 서초구 반포동 / ○○아파트"
-              className="mt-1.5 w-full rounded-xl border border-brand-dark/10 px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+              className="field"
             />
           </div>
         </div>
-        <p className="mt-2.5 text-[12px] text-brand-sub">
+        <p className="mt-2.5 text-sm text-sub">
           개인정보 보호를 위해 상담 단계에서는 정확한 동·호수까지 입력하실 필요가 없습니다.
         </p>
       </fieldset>
 
-      <fieldset className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <fieldset className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <legend className="sr-only">수업 방식 및 일정</legend>
         <div>
-          <label htmlFor="lessonMode" className="text-sm font-bold text-brand-dark">
+          <label htmlFor="lessonMode" className="font-bold">
             수업 방식
           </label>
           <select
@@ -263,7 +259,7 @@ function ConsultationForm() {
             name="lessonMode"
             value={lessonMode}
             onChange={(e) => setLessonMode(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-brand-dark/10 bg-white px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+            className="field"
           >
             <option value="">선택해주세요</option>
             {lessonModeOptions.map((option) => (
@@ -275,7 +271,7 @@ function ConsultationForm() {
         </div>
 
         <div>
-          <label htmlFor="lessonFrequency" className="text-sm font-bold text-brand-dark">
+          <label htmlFor="lessonFrequency" className="font-bold">
             희망 수업 횟수
           </label>
           <select
@@ -283,7 +279,7 @@ function ConsultationForm() {
             name="lessonFrequency"
             value={lessonFrequency}
             onChange={(e) => setLessonFrequency(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-brand-dark/10 bg-white px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+            className="field"
           >
             <option value="">선택해주세요</option>
             {lessonFrequencyOptions.map((option) => (
@@ -295,25 +291,21 @@ function ConsultationForm() {
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
-        <legend className="text-sm font-bold text-brand-dark">
-          희망 요일 <span className="font-normal text-brand-sub">(복수 선택 가능)</span>
+      <fieldset className="mt-9">
+        <legend className="font-bold">
+          희망 요일 <span className="font-normal text-sub">(복수 선택 가능)</span>
         </legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-x-6">
           {preferredDayOptions.map((option) => {
             const checked = preferredDays.includes(option)
             return (
               <label
                 key={option}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
-                  checked
-                    ? 'border-brand-sky bg-brand-sky-light text-brand-dark'
-                    : 'border-brand-dark/10 text-brand-dark/70 hover:border-brand-dark/20'
-                }`}
+                className={optionClass(checked)}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-brand-sky-dark"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
                   checked={checked}
                   onChange={() => setPreferredDays((prev) => toggleValue(prev, option))}
                 />
@@ -324,25 +316,21 @@ function ConsultationForm() {
         </div>
       </fieldset>
 
-      <fieldset className="mt-7">
-        <legend className="text-sm font-bold text-brand-dark">
-          희망 시간 <span className="font-normal text-brand-sub">(복수 선택 가능)</span>
+      <fieldset className="mt-9">
+        <legend className="font-bold">
+          희망 시간 <span className="font-normal text-sub">(복수 선택 가능)</span>
         </legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="mt-2 grid grid-cols-1 gap-x-4 min-[360px]:grid-cols-2 sm:grid-cols-3">
           {preferredTimeOptions.map((option) => {
             const checked = preferredTimes.includes(option)
             return (
               <label
                 key={option}
-                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-semibold transition-colors ${
-                  checked
-                    ? 'border-brand-sky bg-brand-pastel-blue text-brand-dark'
-                    : 'border-brand-dark/10 text-brand-dark/70 hover:border-brand-dark/20'
-                }`}
+                className={optionClass(checked)}
               >
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-brand-sky-dark"
+                  className="h-[1.125rem] w-[1.125rem] shrink-0 accent-red"
                   checked={checked}
                   onChange={() => setPreferredTimes((prev) => toggleValue(prev, option))}
                 />
@@ -353,8 +341,8 @@ function ConsultationForm() {
         </div>
       </fieldset>
 
-      <div className="mt-7">
-        <label htmlFor="message" className="text-sm font-bold text-brand-dark">
+      <div className="mt-9">
+        <label htmlFor="message" className="font-bold">
           아이의 현재 상태 및 상담 내용
         </label>
         <textarea
@@ -363,13 +351,13 @@ function ConsultationForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="예: 만 5세이며 영어유치원 입학을 준비하고 있습니다. 파닉스 경험은 있으나 스피킹이 부족합니다."
-          className="mt-2 w-full resize-none rounded-xl border border-brand-dark/10 px-4 py-3 text-sm focus:border-brand-sky focus:outline-none"
+          placeholder="예: 28개월이고 영어는 처음이에요. 낯을 조금 가리지만 노래와 그림책을 좋아해요."
+          className="field resize-y"
         />
       </div>
 
       {status === 'error' && (
-        <p className="mt-5 rounded-xl bg-[#FFE7E0] px-4 py-3 text-[13px] font-semibold text-brand-dark">
+        <p className="mt-6 border-l-4 border-red pl-4 font-semibold" role="alert">
           상담 신청 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.
         </p>
       )}
@@ -377,9 +365,9 @@ function ConsultationForm() {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="mt-8 w-full rounded-full bg-brand-yellow px-6 py-4 text-[15px] font-bold text-brand-dark shadow-md shadow-brand-yellow/30 transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn mt-9 w-full text-lg disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {status === 'submitting' ? '상담 신청 중...' : '우리 아이 맞춤수업 상담받기 →'}
+        {status === 'submitting' ? '상담 신청 중...' : '상담 신청하기'}
       </button>
     </form>
   )
@@ -387,30 +375,20 @@ function ConsultationForm() {
 
 export default function ContactForm() {
   return (
-    <section id="contact" className="scroll-mt-20 relative overflow-hidden bg-brand-sky px-5 py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden="true">
-        <Icon name="cloud" className="absolute left-[6%] top-8 h-16 w-16 animate-float-slow" />
-        <Icon name="cloud" className="absolute right-[8%] top-16 h-20 w-20 animate-float" />
-        <Icon name="star" className="absolute left-[14%] bottom-10 h-10 w-10 animate-wiggle" />
-        <Icon name="rainbow" className="absolute right-[10%] bottom-8 h-14 w-14 animate-float-slow" />
-      </div>
-
-      <div className="relative mx-auto max-w-6xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-brand-dark shadow-sm">
-            FREE CONSULTATION
-          </span>
-          <h2 className="mt-4 font-display text-2xl font-extrabold text-brand-dark sm:text-3xl">
-            우리 아이에게 맞는 수업을 찾아드릴게요
-          </h2>
-          <p className="mt-4 text-sm text-brand-dark/80 sm:text-base">
-            처음부터 수업을 정하지 않아도 괜찮습니다. 아이의 나이와 현재 상태를 알려주시면 필요한 수업부터 함께 살펴봅니다.
+    <section id="contact" className="band bg-sun">
+      <div className="wrap grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-20">
+        <div>
+          <h2 className="title">아이 이야기를 들려주세요</h2>
+          <p className="mt-5 max-w-[30rem]">
+            처음부터 수업을 정하지 않아도 괜찮습니다. 나이와 현재 상태를 알려주시면 필요한 수업부터 함께 찾아봅니다. 상담은
+            무료입니다.
           </p>
-        </Reveal>
-
-        <Reveal className="mt-10" delayMs={100}>
-          <ConsultationForm />
-        </Reveal>
+          <div className="mt-9 hidden border-t border-ink pt-5 lg:block">
+            <h3 className="font-bold">상담에서 여쭤보는 것</h3>
+            <p className="mt-2">{consultationChecklist.join(', ')}</p>
+          </div>
+        </div>
+        <ConsultationForm />
       </div>
     </section>
   )

@@ -1,54 +1,129 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-yellow: #FFD84D;
-  --color-brand-yellow-dark: #F0C22E;
-  --color-brand-sky: #8ED8F8;
-  --color-brand-sky-dark: #4FB9DE;
-  --color-brand-sky-light: #DDF4FF;
-  --color-brand-cream: #FFF9E9;
-  --color-brand-white: #FFFFFF;
-  --color-brand-dark: #263238;
-  --color-brand-sub: #65727A;
-  --color-brand-pastel-yellow: #FFF3C4;
-  --color-brand-pastel-blue: #DDF4FF;
-  --color-brand-coral: #FF9F87;
-  --color-brand-mint: #8DE3C4;
-  --color-brand-pink: #FFC9D4;
-  --color-brand-orange: #FFB25B;
+  --color-sun: #ffcf33;
+  --color-ink: #24221f;
+  --color-sub: #5f5b55;
+  --color-line: #ddd6c9;
+  --color-pink: #fbd9cf;
+  --color-mint: #d6ecdd;
+  --color-sky: #c5e2f0;
+  --color-blue: #2a5ab0;
+  --color-red: #cf3a22;
+  --color-green: #2c7a55;
 
-  --font-sans: "Pretendard", "SUIT", "Poppins", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-display: "Poppins", "Gowun Dodum", "Pretendard", sans-serif;
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-wiggle: wiggle 4s ease-in-out infinite;
-  --animate-bounce-soft: bounce-soft 2.4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(3deg); }
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
-}
-
-@keyframes bounce-soft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "Jua", "Pretendard Variable", "Apple SD Gothic Neo", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: var(--color-brand-cream);
-  color: var(--color-brand-dark);
+  background: #fff;
+  color: var(--color-ink);
+  line-height: 1.7;
+  /* Korean reads badly when a word is split across lines. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-sun);
+}
+
+@layer components {
+  .wrap {
+    max-width: 77.5rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .band {
+    padding-block: clamp(4rem, 8vw, 7.5rem);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.95rem, 3.8vw, 3.1rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    background: var(--color-red);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    transition: background-color 0.15s;
+  }
+
+  .btn:hover {
+    background: #ab2b16;
+  }
+
+  /* Scalloped lower edge, like the paper trim on a classroom board. */
+  .scallop {
+    position: relative;
+  }
+
+  .scallop::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 100% 0 auto;
+    height: 1.25rem;
+    background: radial-gradient(circle at 50% 0, var(--scallop) 1.2rem, transparent 1.25rem) 50% 0 / 2.5rem 1.25rem repeat-x;
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.5rem;
+    border: 1px solid #98938b;
+    border-radius: 0.7rem;
+    background: #fff;
+    padding: 0.625rem 0.875rem;
+    /* Below 16px, iOS Safari zooms the page when the field is focused. */
+    font-size: 1rem;
+  }
+
+  .field::placeholder {
+    color: #77726a;
+  }
+
+  .field:focus {
+    border-color: var(--color-ink);
+    outline: 2px solid var(--color-ink);
+    outline-offset: -1px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,58 +131,6 @@ body {
     scroll-behavior: auto;
   }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.section-title-underline::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-brand-yellow);
-  margin-top: 14px;
-}
-
-.section-title-underline.center::after {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.blob {
-  border-radius: 62% 38% 55% 45% / 48% 42% 58% 52%;
-}
-
-.blob-alt {
-  border-radius: 40% 60% 45% 55% / 55% 45% 55% 45%;
-}
-
-.speech-bubble {
-  position: relative;
-}
-
-.speech-bubble::after {
-  content: "";
-  position: absolute;
-  left: 32px;
-  bottom: -14px;
-  width: 26px;
-  height: 26px;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  border-bottom-left-radius: 6px;
 }

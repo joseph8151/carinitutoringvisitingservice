@@ -62,10 +62,10 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
   }
 
   return (
-    <div className="absolute inset-x-0 top-full z-40 border-t border-brand-dark/5 bg-white px-5 py-5 shadow-lg sm:px-8">
+    <div className="absolute inset-x-0 top-full z-40 border-y border-line bg-white px-5 py-6 sm:px-8">
       <div className="mx-auto max-w-2xl">
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 rounded-full border border-brand-dark/10 bg-brand-cream px-4 py-2.5 focus-within:border-brand-sky">
-          <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-brand-sub" fill="none" aria-hidden="true">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b-2 border-ink py-2">
+          <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-sub" fill="none" aria-hidden="true">
             <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
             <path d="M14 14l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
@@ -75,14 +75,14 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="수업 · 과목 · 지역을 검색해보세요"
-            className="w-full bg-transparent text-sm text-brand-dark placeholder:text-brand-sub focus:outline-none"
+            className="w-full bg-transparent text-lg placeholder:text-sub outline-none!"
             aria-label="사이트 검색"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="검색 닫기"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-brand-sub hover:bg-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center text-xl"
           >
             ×
           </button>
@@ -94,16 +94,16 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
               {recents.length > 0 && (
                 <div className="mb-5">
                   <div className="mb-2 flex items-center justify-between">
-                    <p className="text-xs font-bold text-brand-sub">최근 검색어</p>
-                    <button type="button" onClick={handleClearRecents} className="text-xs font-semibold text-brand-sub hover:text-brand-dark">
+                    <p className="text-sm font-semibold text-sub">최근 검색어</p>
+                    <button type="button" onClick={handleClearRecents} className="text-sm text-sub hover:text-ink">
                       전체 삭제
                     </button>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-x-5 gap-y-1">
                     {recents.map((term) => (
                       <span
                         key={term}
-                        className="flex items-center gap-1.5 rounded-full bg-brand-cream py-1.5 pl-3 pr-2 text-[13px] font-semibold text-brand-dark"
+                        className="flex items-center gap-1"
                       >
                         <button type="button" onClick={() => selectChip(term)} className="hover:underline">
                           {term}
@@ -112,7 +112,7 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
                           type="button"
                           onClick={() => handleRemoveRecent(term)}
                           aria-label={`${term} 최근 검색어 삭제`}
-                          className="flex h-4 w-4 items-center justify-center rounded-full text-brand-sub hover:text-brand-dark"
+                          className="flex h-8 w-8 items-center justify-center text-sub hover:text-ink"
                         >
                           ×
                         </button>
@@ -123,14 +123,14 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
               )}
 
               <div>
-                <p className="mb-2 text-xs font-bold text-brand-sub">추천 검색</p>
-                <div className="flex flex-wrap gap-2">
+                <p className="mb-2 text-sm font-semibold text-sub">추천 검색</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-1">
                   {popularSearchTerms.map((term) => (
                     <button
                       key={term}
                       type="button"
                       onClick={() => selectChip(term)}
-                      className="rounded-full bg-brand-pastel-yellow px-3.5 py-1.5 text-[13px] font-bold text-brand-dark transition-transform hover:-translate-y-0.5"
+                      className="link py-1.5"
                     >
                       {term}
                     </button>
@@ -141,21 +141,16 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
           )}
 
           {trimmedQuery.length > 0 && results.length > 0 && (
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col">
               {results.map((entry) => (
                 <li key={entry.id}>
                   <button
                     type="button"
                     onClick={() => selectEntry(entry)}
-                    className="group flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-brand-cream"
+                    className="flex w-full items-baseline justify-between gap-4 border-b border-line py-3.5 text-left hover:bg-sky/40"
                   >
-                    <span className="text-sm font-semibold text-brand-dark">{entry.title}</span>
-                    <span className="flex items-center gap-2">
-                      <span className="rounded-full bg-brand-cream px-2.5 py-1 text-[10.5px] font-semibold text-brand-dark/70 group-hover:bg-white">
-                        {entry.category}
-                      </span>
-                      <span className="text-brand-dark/30 transition-transform group-hover:translate-x-0.5">→</span>
-                    </span>
+                    <span className="font-semibold">{entry.title}</span>
+                    <span className="shrink-0 text-sm text-sub">{entry.category}</span>
                   </button>
                 </li>
               ))}
@@ -163,9 +158,9 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
           )}
 
           {showNoResults && (
-            <div className="rounded-2xl bg-brand-cream p-5 text-center">
-              <p className="font-display text-[15px] font-bold text-brand-dark">찾으시는 수업이 없으신가요?</p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-brand-sub">
+            <div className="py-2">
+              <p className="text-lg font-bold">찾으시는 수업이 없으신가요?</p>
+              <p className="mt-1 text-sub">
                 아이 나이와 지역, 원하는 수업을 알려주시면 확인해드릴게요.
               </p>
               <a
@@ -174,9 +169,9 @@ export default function SearchPanel({ onClose }: SearchPanelProps) {
                   commitSearch(trimmedQuery)
                   onClose()
                 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-dark shadow-sm transition-transform hover:-translate-y-0.5"
+                className="btn mt-5"
               >
-                수업 상담하기 →
+                수업 상담하기
               </a>
             </div>
           )}
