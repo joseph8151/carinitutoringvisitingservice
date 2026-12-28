@@ -1,0 +1,7 @@
+/* Headings only use the ExtraBold weight, so only that file is shipped. */
+@font-face {
+  font-family: "NanumSquareRound";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../node_modules/@kfonts/nanum-square-round/NanumSquareRoundEB.woff2") format("woff2");
+}

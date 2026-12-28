@@ -2,11 +2,11 @@ import { mainNavLinks } from '../data/nav'
 
 export default function Footer() {
   return (
-    <footer className="on-dark bg-green py-14 text-white">
+    <footer className="on-dark bg-navy py-14 text-white">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:gap-20">
           <div>
-            <p className="font-display text-[1.75rem]">카리니 튜터링</p>
+            <p className="font-display font-extrabold text-[1.75rem]">카리니 튜터링</p>
             <p className="mt-3 max-w-[26rem] text-white/90">
               우리 아이에게 필요한 수업을 우리 집에서 시작합니다. 전국 방문수업을 상담할 수 있습니다.
             </p>
