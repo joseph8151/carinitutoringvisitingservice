@@ -17,19 +17,19 @@ export default function TeacherVideo() {
         <div>
           <h2 className="title">선생님을 먼저 만나보세요</h2>
           <p className="mt-5 max-w-[30rem] text-lg text-sub">
-            우리 집에 어떤 분이 오실지 궁금하시죠. 카리니 선생님의 인사를 30초 영상에 담았습니다.
+            우리 집에 어떤 분이 오실지 궁금하시죠? 1:1 영어 튜터 애니 선생님의 인사를 한국어 자막과 함께 담았습니다.
           </p>
         </div>
         <div className="relative overflow-hidden rounded-[1.25rem] bg-ink">
           <video
             ref={videoRef}
             className="block aspect-video w-full"
-            src="/video/teacher.mp4"
+            src="/video/teacher-ko.mp4"
             poster="/video/teacher.jpg"
             preload="none"
             playsInline
             controls={started}
-            aria-label="카리니 선생님 인사 영상"
+            aria-label="애니 선생님 인사 영상, 한국어 자막"
           />
           {!started && (
             <button
