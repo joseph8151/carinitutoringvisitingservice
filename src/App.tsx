@@ -2,6 +2,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Guide from './components/Guide'
 import Subjects from './components/Subjects'
+import TeacherVideo from './components/TeacherVideo'
 import Ages from './components/Ages'
 import Visit from './components/Visit'
 import Tutors from './components/Tutors'
@@ -19,6 +20,7 @@ function App() {
       <Header />
       <main>
         <Hero />
+        <TeacherVideo />
         <Ages />
         <Subjects />
         <Guide />
