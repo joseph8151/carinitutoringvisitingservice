@@ -120,6 +120,13 @@ const structuralEntries: SearchEntry[] = [
     targetId: 'tutors',
   },
   {
+    id: 'teacher-video',
+    title: '선생님 인사 영상',
+    category: '선생님',
+    keywords: ['영상', '동영상', '선생님 영상', '인사', 'video'],
+    targetId: 'teacher-video',
+  },
+  {
     id: 'tutors-native',
     title: '원어민 선생님 (Native Tutor)',
     category: '선생님',

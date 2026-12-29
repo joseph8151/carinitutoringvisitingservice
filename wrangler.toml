@@ -1,4 +1,5 @@
 name = "carinitutoringvisitingservice"
+main = "worker/index.js"
 compatibility_date = "2025-01-01"
 
 # Wrangler runs this before every deploy / versions upload, so ./dist always
@@ -6,8 +7,10 @@ compatibility_date = "2025-01-01"
 [build]
 command = "npm run build"
 
-# Pure static-asset Worker: no server-side script, just serves the Vite
-# build output.
+# Serves the Vite build output. Only /video/* goes through the Worker script,
+# which adds the Range support that iOS Safari needs to play video.
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
+binding = "ASSETS"
+run_worker_first = ["/video/*"]

@@ -42,8 +42,8 @@ VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxabcd
 
 ## 배포 (Cloudflare Workers)
 
-`wrangler.toml`에 정적 사이트를 서빙하는 Cloudflare Worker(정적 애셋 전용, 서버 코드 없음)로
-설정되어 있으며, `www.karinitutoring.com` 커스텀 도메인으로 서비스됩니다.
+`wrangler.toml`에 정적 사이트를 서빙하는 Cloudflare Worker로 설정되어 있으며(서버 코드는 아이폰 영상
+재생을 위해 `/video/*`의 구간 요청을 처리하는 `worker/index.js`뿐입니다), `www.karinitutoring.com` 커스텀 도메인으로 서비스됩니다.
 
 Cloudflare 대시보드(Workers & Pages → 해당 프로젝트 → Settings → Build)에서 Git 연동으로
 자동 배포되도록 구성되어 있다면 아래 두 값을 설정하세요.
